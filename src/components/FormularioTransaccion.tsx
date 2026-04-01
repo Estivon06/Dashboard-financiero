@@ -50,6 +50,7 @@ function FormularioTransaccion({ onAgregar }: Props) {
         </button>
       </div>
 
+      {tipo === 'gasto' && (
       <select
         value={categoria}
         onChange={e => setCategoria(e.target.value)}
@@ -63,6 +64,7 @@ function FormularioTransaccion({ onAgregar }: Props) {
         <option value="servicios">Servicios</option>
         <option value="otro">Otro</option>
       </select>
+    )}
 
       <input
         type="text"
