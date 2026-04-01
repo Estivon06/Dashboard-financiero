@@ -1,11 +1,19 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { Transaccion } from './types'
 import TarjetaResumen from './components/TarjetaResumen'
 import FormularioTransaccion from './components/FormularioTransaccion'
 import ListaTransacciones from './components/ListaTransacciones'
+import GraficaGastos from './components/GraficaGastos'
 
 function App() {
-  const [transacciones, setTransacciones] = useState<Transaccion[]>([])
+  const [transacciones, setTransacciones] = useState<Transaccion[]>(() => {
+  const guardadas = localStorage.getItem('transacciones')
+  return guardadas ? JSON.parse(guardadas) : []
+  })
+  useEffect(() => {
+  localStorage.setItem('transacciones', JSON.stringify(transacciones))}, [transacciones])
+
+
 
   function agregarTransaccion(nueva: Transaccion) {
     setTransacciones(prev => [nueva, ...prev])
@@ -46,10 +54,14 @@ function App() {
           positivo={false}
         />
       </div>
-      <div className="grid grid-cols-2 gap-6">
-        <FormularioTransaccion onAgregar={agregarTransaccion} />
-        <ListaTransacciones transacciones={transacciones} />
-      </div>
+          <div className="grid grid-cols-2 gap-6">
+      <FormularioTransaccion onAgregar={agregarTransaccion} />
+      <ListaTransacciones transacciones={transacciones} />
+    </div>
+
+    <div className="mt-6">
+      <GraficaGastos transacciones={transacciones} />
+    </div>
     </div>
   )
 }
