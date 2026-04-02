@@ -4,6 +4,7 @@ import TarjetaResumen from './components/TarjetaResumen'
 import FormularioTransaccion from './components/FormularioTransaccion'
 import ListaTransacciones from './components/ListaTransacciones'
 import GraficaGastos from './components/GraficaGastos'
+import ObjetivoAhorro from './components/ObjetivoAhorro'
 
 function App() {
   const [transacciones, setTransacciones] = useState<Transaccion[]>(() => {
@@ -59,8 +60,9 @@ function App() {
       <ListaTransacciones transacciones={transacciones} />
     </div>
 
-    <div className="mt-6">
+      <div className="mt-6 grid grid-cols-2 gap-6">
       <GraficaGastos transacciones={transacciones} />
+      <ObjetivoAhorro ingresos={ingresos} gastos={gastos} />
     </div>
     </div>
   )
