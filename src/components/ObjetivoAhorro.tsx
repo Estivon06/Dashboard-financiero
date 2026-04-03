@@ -4,6 +4,7 @@ interface Objetivo {
   id: string
   nombre: string
   monto: number
+  fechaLimite: string
 }
 
 interface Props {
@@ -15,22 +16,36 @@ function ObjetivoAhorro({ ingresos, gastos }: Props) {
   const [objetivos, setObjetivos] = useState<Objetivo[]>([])
   const [nombre, setNombre] = useState('')
   const [monto, setMonto] = useState('')
+  const [fechaLimite, setFechaLimite] = useState('')
 
   const objetivo = objetivos[0] ?? null
   const ahorrMensual = ingresos - gastos
-  const esAlcanzable = ahorrMensual > 0
-  const mesesRestantes = objetivo
-    ? Math.ceil(objetivo.monto / (ahorrMensual > 0 ? ahorrMensual : 1))
-    : 0
+
+  function mesesHastaFecha(fecha: string) {
+    const hoy = new Date()
+    const limite = new Date(fecha)
+    const meses =
+      (limite.getFullYear() - hoy.getFullYear()) * 12 +
+      (limite.getMonth() - hoy.getMonth())
+    return Math.max(meses, 0)
+  }
+
+  const mesesDisponibles = objetivo ? mesesHastaFecha(objetivo.fechaLimite) : 0
+  const mesesNecesarios = objetivo && ahorrMensual > 0
+    ? Math.ceil(objetivo.monto / ahorrMensual)
+    : Infinity
+  const esAlcanzable = ahorrMensual > 0 && mesesNecesarios <= mesesDisponibles
+  const proyeccionAhorro = ahorrMensual * mesesDisponibles
 
   function handleAgregar() {
-    if (!nombre || !monto) return
+    if (!nombre || !monto || !fechaLimite) return
     setObjetivos(prev => [
       ...prev,
-      { id: crypto.randomUUID(), nombre, monto: Number(monto) },
+      { id: crypto.randomUUID(), nombre, monto: Number(monto), fechaLimite },
     ])
     setNombre('')
     setMonto('')
+    setFechaLimite('')
   }
 
   function handleCompletar() {
@@ -50,21 +65,33 @@ function ObjetivoAhorro({ ingresos, gastos }: Props) {
 
           <p className="text-3xl font-bold">${objetivo.monto.toLocaleString()}</p>
 
+          <div className="flex justify-between text-xs text-gray-400">
+            <span>Fecha límite: {new Date(objetivo.fechaLimite).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+            <span>{mesesDisponibles} {mesesDisponibles === 1 ? 'mes' : 'meses'} restantes</span>
+          </div>
+
           <div className="w-full bg-gray-100 rounded-full h-3">
             <div
-              className="bg-blue-500 h-3 rounded-full transition-all"
-              style={{ width: esAlcanzable ? '40%' : '10%' }}
+              className="h-3 rounded-full transition-all"
+              style={{
+                width: `${Math.min((proyeccionAhorro / objetivo.monto) * 100, 100)}%`,
+                backgroundColor: esAlcanzable ? '#22c55e' : '#ef4444'
+              }}
             />
           </div>
 
           <div className={`rounded-lg p-4 ${esAlcanzable ? 'bg-green-50' : 'bg-red-50'}`}>
-            {esAlcanzable ? (
+            {ahorrMensual <= 0 ? (
+              <p className="text-sm text-red-600">
+                ⚠️ Tus gastos superan tus ingresos. Reduce gastos para alcanzar tu objetivo.
+              </p>
+            ) : esAlcanzable ? (
               <p className="text-sm text-green-700">
-                ✅ A este ritmo lo logras en <strong>{mesesRestantes} {mesesRestantes === 1 ? 'mes' : 'meses'}</strong>
+                ✅ Vas a lograrlo. En {mesesDisponibles} {mesesDisponibles === 1 ? 'mes' : 'meses'} ahorrarías <strong>${proyeccionAhorro.toLocaleString()}</strong> de los <strong>${objetivo.monto.toLocaleString()}</strong> que necesitas.
               </p>
             ) : (
               <p className="text-sm text-red-600">
-                ⚠️ Tus gastos superan tus ingresos. Reduce gastos para alcanzar tu objetivo.
+                ⚠️ No llegarás a tiempo. En {mesesDisponibles} {mesesDisponibles === 1 ? 'mes' : 'meses'} solo ahorrarías <strong>${proyeccionAhorro.toLocaleString()}</strong> de los <strong>${objetivo.monto.toLocaleString()}</strong> que necesitas. Necesitas ahorrar <strong>${Math.ceil(objetivo.monto / (mesesDisponibles || 1)).toLocaleString()}</strong>/mes.
               </p>
             )}
           </div>
@@ -106,6 +133,13 @@ function ObjetivoAhorro({ ingresos, gastos }: Props) {
           placeholder="¿Cuánto cuesta?"
           value={monto}
           onChange={e => setMonto(e.target.value)}
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm"
+        />
+        <label className="text-xs text-gray-400">Fecha límite</label>
+        <input
+          type="date"
+          value={fechaLimite}
+          onChange={e => setFechaLimite(e.target.value)}
           className="border border-gray-200 rounded-lg px-3 py-2 text-sm"
         />
         <button

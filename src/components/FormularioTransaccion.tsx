@@ -7,7 +7,7 @@ interface Props {
 
 function FormularioTransaccion({ onAgregar }: Props) {
   const [tipo, setTipo] = useState<'ingreso' | 'gasto'>('gasto')
-  const [categoria, setCategoria] = useState('alimentacion')
+  const [categoria, setCategoria] = useState('otro')
   const [descripcion, setDescripcion] = useState('')
   const [monto, setMonto] = useState('')
 
@@ -15,14 +15,14 @@ function FormularioTransaccion({ onAgregar }: Props) {
     e.preventDefault()
     if (!descripcion || !monto) return
 
-    const nueva: Transaccion = {
-      id: crypto.randomUUID(),
-      tipo,
-      categoria,
-      descripcion,
-      monto: Number(monto),
-      fecha: new Date().toISOString(),
-    }
+   const nueva: Transaccion = {
+    id: crypto.randomUUID(),
+    tipo,
+    categoria: tipo === 'ingreso' ? 'ingreso' : categoria,
+    descripcion,
+    monto: Number(monto),
+    fecha: new Date().toISOString(),
+  }
 
     onAgregar(nueva)
     setDescripcion('')
