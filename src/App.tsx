@@ -5,6 +5,7 @@ import FormularioTransaccion from './components/FormularioTransaccion'
 import ListaTransacciones from './components/ListaTransacciones'
 import GraficaGastos from './components/GraficaGastos'
 import ObjetivoAhorro from './components/ObjetivoAhorro'
+import AsistenteIA from './components/AsistenteIA'  
 
 function App() {
   const [transacciones, setTransacciones] = useState<Transaccion[]>(() => {
@@ -63,6 +64,14 @@ function App() {
       <div className="mt-6 grid grid-cols-2 gap-6">
       <GraficaGastos transacciones={transacciones} />
       <ObjetivoAhorro ingresos={ingresos} gastos={gastos} />
+    </div>
+
+    <div className="mt-6">
+      <AsistenteIA
+        transacciones={transacciones}
+        ingresos={ingresos}
+        gastos={gastos}
+      />
     </div>
     </div>
   )
