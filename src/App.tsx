@@ -8,6 +8,7 @@ import ListaTransacciones from './components/ListaTransacciones'
 import GraficaGastos from './components/GraficaGastos'
 import ObjetivoAhorro from './components/ObjetivoAhorro'
 import AsistenteIA from './components/AsistenteIA'
+import NavTabs from './components/NavTabs'
 
 function App() {
   const [pagina, setPagina] = useState('inicio')
@@ -40,6 +41,7 @@ function App() {
 
       <div className="ml-16 flex-1 px-6 py-8 max-w-6xl mx-auto w-full">
         <Header paginaActiva={pagina} />
+        <NavTabs paginaActiva={pagina} setPagina={setPagina} />
 
         {pagina === 'inicio' && (
           <>
@@ -106,6 +108,14 @@ function App() {
           <div className="bg-white rounded-xl border border-gray-200 p-8 text-center text-gray-400">
             Sección de ajustes — próximamente
           </div>
+        )}
+
+        {pagina === 'asistente' && (
+          <AsistenteIA
+            transacciones={transacciones}
+            ingresos={ingresos}
+            gastos={gastos}
+          />
         )}
       </div>
     </div>
