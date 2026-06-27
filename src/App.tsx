@@ -39,7 +39,7 @@ function App() {
     <div className="min-h-screen bg-gray-50 flex">
       <Sidebar paginaActiva={pagina} setPagina={setPagina} />
 
-      <div className="ml-16 flex-1 px-6 py-8 max-w-6xl mx-auto w-full">
+      <div className="ml-16 flex-1 px-8 py-8 w-full">
         <Header paginaActiva={pagina} />
         <NavTabs paginaActiva={pagina} setPagina={setPagina} />
 
