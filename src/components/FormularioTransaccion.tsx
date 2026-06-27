@@ -11,18 +11,17 @@ function FormularioTransaccion({ onAgregar }: Props) {
   const [descripcion, setDescripcion] = useState('')
   const [monto, setMonto] = useState('')
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
+  function handleSubmit() {
     if (!descripcion || !monto) return
 
-   const nueva: Transaccion = {
-    id: crypto.randomUUID(),
-    tipo,
-    categoria: tipo === 'ingreso' ? 'ingreso' : categoria,
-    descripcion,
-    monto: Number(monto),
-    fecha: new Date().toISOString(),
-  }
+    const nueva: Transaccion = {
+      id: crypto.randomUUID(),
+      tipo,
+      categoria: tipo === 'ingreso' ? 'ingreso' : categoria,
+      descripcion,
+      monto: Number(monto),
+      fecha: new Date().toISOString(),
+    }
 
     onAgregar(nueva)
     setDescripcion('')
@@ -30,65 +29,78 @@ function FormularioTransaccion({ onAgregar }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border border-gray-200 rounded-xl p-6 flex flex-col gap-4">
-      <h2 className="text-lg font-medium">Nueva transacción</h2>
+    <div className="bg-white border border-gray-200 rounded-xl p-6 flex flex-col gap-4">
+      <h2 className="text-base font-semibold text-gray-800">Acciones Rápidas</h2>
 
       <div className="flex gap-2">
         <button
-          type="button"
           onClick={() => setTipo('gasto')}
-          className={`flex-1 py-2 rounded-lg text-sm font-medium ${tipo === 'gasto' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-500'}`}
+          className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all ${
+            tipo === 'gasto'
+              ? 'bg-blue-600 text-white shadow-md'
+              : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+          }`}
         >
-          Gasto
+          Agregar Gasto
         </button>
         <button
-          type="button"
           onClick={() => setTipo('ingreso')}
-          className={`flex-1 py-2 rounded-lg text-sm font-medium ${tipo === 'ingreso' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}
+          className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all ${
+            tipo === 'ingreso'
+              ? 'bg-blue-600 text-white shadow-md'
+              : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+          }`}
         >
-          Ingreso
+          Agregar Ingreso
         </button>
       </div>
 
       {tipo === 'gasto' && (
-      <select
-        value={categoria}
-        onChange={e => setCategoria(e.target.value)}
-        className="border border-gray-200 rounded-lg px-3 py-2 text-sm"
-      >
-        <option value="alimentacion">Alimentación</option>
-        <option value="transporte">Transporte</option>
-        <option value="entretenimiento">Entretenimiento</option>
-        <option value="salud">Salud</option>
-        <option value="educacion">Educación</option>
-        <option value="servicios">Servicios</option>
-        <option value="otro">Otro</option>
-      </select>
-    )}
+        <select
+          value={categoria}
+          onChange={e => setCategoria(e.target.value)}
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-600"
+        >
+          <option value="alimentacion">🍔 Alimentación</option>
+          <option value="transporte">🚌 Transporte</option>
+          <option value="entretenimiento">🎮 Entretenimiento</option>
+          <option value="salud">💊 Salud</option>
+          <option value="educacion">📚 Educación</option>
+          <option value="servicios">💡 Servicios</option>
+          <option value="otro">📦 Otro</option>
+        </select>
+      )}
 
-      <input
-        type="text"
-        placeholder="Descripción"
-        value={descripcion}
-        onChange={e => setDescripcion(e.target.value)}
-        className="border border-gray-200 rounded-lg px-3 py-2 text-sm"
-      />
+      <div className="relative">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">✏️</span>
+        <input
+          type="text"
+          placeholder="Descripción"
+          value={descripcion}
+          onChange={e => setDescripcion(e.target.value)}
+          className="w-full border border-gray-200 rounded-lg pl-9 pr-3 py-2 text-sm"
+        />
+      </div>
 
-      <input
-        type="number"
-        placeholder="Monto"
-        value={monto}
-        onChange={e => setMonto(e.target.value)}
-        className="border border-gray-200 rounded-lg px-3 py-2 text-sm"
-      />
+      <div className="relative">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">$</span>
+        <input
+          type="number"
+          placeholder="Monto"
+          value={monto}
+          onChange={e => setMonto(e.target.value)}
+          onKeyDown={e => e.key === 'Enter' && handleSubmit()}
+          className="w-full border border-gray-200 rounded-lg pl-9 pr-3 py-2 text-sm"
+        />
+      </div>
 
       <button
-        type="submit"
-        className="bg-blue-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-blue-700"
+        onClick={handleSubmit}
+        className="bg-blue-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-blue-700 transition-all"
       >
         Agregar
       </button>
-    </form>
+    </div>
   )
 }
 
