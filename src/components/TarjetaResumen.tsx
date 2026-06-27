@@ -1,3 +1,5 @@
+import { LineChart, Line, ResponsiveContainer } from 'recharts'
+
 interface Props {
   titulo: string
   valor: string
@@ -5,14 +7,33 @@ interface Props {
   positivo: boolean
 }
 
+const datosDemo = [
+  { v: 4 }, { v: 6 }, { v: 5 }, { v: 8 }, { v: 7 }, { v: 9 }, { v: 8 },
+]
+
 function TarjetaResumen({ titulo, valor, cambio, positivo }: Props) {
   return (
-    <div className="bg-gray-100 rounded-lg p-4">
-      <p className="text-sm text-gray-500">{titulo}</p>
-      <p className="text-2xl font-medium mt-1">{valor}</p>
-      <p className={`text-xs mt-2 ${positivo ? 'text-green-600' : 'text-red-500'}`}>
-        {positivo ? '↑' : '↓'} {cambio}
-      </p>
+    <div className="bg-white border border-gray-200 rounded-xl p-5 flex justify-between items-center">
+      <div>
+        <p className="text-sm text-gray-400 mb-1">{titulo}</p>
+        <p className="text-2xl font-bold text-gray-800">{valor}</p>
+        <p className={`text-xs mt-1 ${positivo ? 'text-green-500' : 'text-red-400'}`}>
+          {positivo ? '↑' : '↓'} {cambio}
+        </p>
+      </div>
+      <div className="w-24 h-12">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={datosDemo}>
+            <Line
+              type="monotone"
+              dataKey="v"
+              stroke={positivo ? '#22c55e' : '#ef4444'}
+              strokeWidth={2}
+              dot={false}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   )
 }

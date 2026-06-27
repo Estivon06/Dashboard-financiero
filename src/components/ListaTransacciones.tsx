@@ -42,6 +42,8 @@ function ListaTransacciones({ transacciones }: Props) {
       ))}
     </div>
   )
+
+  
 }
 
 export default ListaTransacciones
