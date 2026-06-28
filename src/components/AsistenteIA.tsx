@@ -60,14 +60,13 @@ function AsistenteIA({ transacciones, ingresos, gastos }: Props) {
       )
 
       const data = await response.json()
-      console.log('Respuesta Gemini:', data)
       const respuesta = data.candidates[0].content.parts[0].text
       setMensajes(prev => [...prev, { rol: 'asistente', texto: respuesta }])
     } catch (err) {
       console.error('Error:', err)
       setMensajes(prev => [...prev, {
         rol: 'asistente',
-        texto: 'Hubo un error al conectar con el asistente. Verifica tu API key.'
+        texto: 'Hubo un error al conectar con el asistente.'
       }])
     } finally {
       setCargando(false)
@@ -75,12 +74,12 @@ function AsistenteIA({ transacciones, ingresos, gastos }: Props) {
   }
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-6 flex flex-col gap-4">
-      <h2 className="text-lg font-medium">🤖 Asistente financiero</h2>
+    <div className="bg-slate-800 border border-slate-700 rounded-xl p-6 flex flex-col gap-4">
+      <h2 className="text-base font-semibold text-white">🤖 Asistente financiero</h2>
 
       <div className="flex flex-col gap-3 min-h-48 max-h-80 overflow-y-auto">
         {mensajes.length === 0 && (
-          <p className="text-sm text-gray-400 text-center mt-8">
+          <p className="text-sm text-slate-500 text-center mt-8">
             Pregúntame sobre tus finanzas — analizo tus gastos y te doy consejos personalizados.
           </p>
         )}
@@ -89,15 +88,15 @@ function AsistenteIA({ transacciones, ingresos, gastos }: Props) {
             key={i}
             className={`rounded-lg p-3 text-sm ${
               m.rol === 'usuario'
-                ? 'bg-blue-50 text-blue-800 self-end max-w-xs'
-                : 'bg-gray-50 text-gray-700 self-start'
+                ? 'bg-indigo-600 text-white self-end max-w-xs'
+                : 'bg-slate-700 text-slate-200 self-start'
             }`}
           >
             {m.texto}
           </div>
         ))}
         {cargando && (
-          <div className="bg-gray-50 rounded-lg p-3 text-sm text-gray-400 self-start">
+          <div className="bg-slate-700 rounded-lg p-3 text-sm text-slate-400 self-start">
             Analizando tus finanzas...
           </div>
         )}
@@ -110,12 +109,12 @@ function AsistenteIA({ transacciones, ingresos, gastos }: Props) {
           value={pregunta}
           onChange={e => setPregunta(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && handleEnviar()}
-          className="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm"
+          className="flex-1 bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder-slate-500"
         />
         <button
           onClick={handleEnviar}
           disabled={cargando}
-          className="bg-blue-600 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-blue-700 disabled:opacity-50"
+          className="bg-indigo-500 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-indigo-600 disabled:opacity-50"
         >
           Enviar
         </button>

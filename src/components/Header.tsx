@@ -8,6 +8,7 @@ const titulos: Record<string, string> = {
   presupuesto: 'Presupuesto',
   informes: 'Informes',
   ajustes: 'Ajustes',
+  asistente: 'Asistente',
 }
 
 function Header({ paginaActiva }: Props) {
@@ -22,10 +23,10 @@ function Header({ paginaActiva }: Props) {
 
   return (
     <div className="flex justify-between items-center mb-6">
-      <h1 className="text-2xl font-bold text-gray-800">
+      <h1 className="text-2xl font-bold text-white">
         {titulos[paginaActiva]}
       </h1>
-      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2 text-sm text-gray-500">
+      <div className="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-sm text-slate-400">
         <span>📅</span>
         <span>{fecha}</span>
       </div>

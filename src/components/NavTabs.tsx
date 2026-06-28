@@ -13,15 +13,15 @@ const tabs = [
 
 function NavTabs({ paginaActiva, setPagina }: Props) {
   return (
-    <div className="flex gap-1 border-b border-gray-200 mb-6">
+    <div className="flex gap-1 border-b border-slate-700 mb-6">
       {tabs.map(tab => (
         <button
           key={tab.id}
           onClick={() => setPagina(tab.id)}
           className={`flex items-center gap-2 px-4 py-2 text-sm font-medium transition-all border-b-2 -mb-px ${
             paginaActiva === tab.id
-              ? 'border-blue-600 text-blue-600'
-              : 'border-transparent text-gray-400 hover:text-gray-600'
+              ? 'border-indigo-500 text-indigo-400'
+              : 'border-transparent text-slate-500 hover:text-slate-300'
           }`}
         >
           <span>{tab.icono}</span>

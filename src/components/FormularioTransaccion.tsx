@@ -13,7 +13,6 @@ function FormularioTransaccion({ onAgregar }: Props) {
 
   function handleSubmit() {
     if (!descripcion || !monto) return
-
     const nueva: Transaccion = {
       id: crypto.randomUUID(),
       tipo,
@@ -22,44 +21,33 @@ function FormularioTransaccion({ onAgregar }: Props) {
       monto: Number(monto),
       fecha: new Date().toISOString(),
     }
-
     onAgregar(nueva)
     setDescripcion('')
     setMonto('')
   }
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-6 flex flex-col gap-4">
-      <h2 className="text-base font-semibold text-gray-800">Acciones Rápidas</h2>
-
+    <div className="bg-slate-800 border border-slate-700 rounded-xl p-6 flex flex-col gap-4">
+      <h2 className="text-base font-semibold text-white">Acciones Rápidas</h2>
       <div className="flex gap-2">
         <button
           onClick={() => setTipo('gasto')}
           className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all ${
-            tipo === 'gasto'
-              ? 'bg-blue-600 text-white shadow-md'
-              : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+            tipo === 'gasto' ? 'bg-indigo-500 text-white' : 'bg-slate-700 text-slate-400 hover:bg-slate-600'
           }`}
-        >
-          Agregar Gasto
-        </button>
+        >Agregar Gasto</button>
         <button
           onClick={() => setTipo('ingreso')}
           className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all ${
-            tipo === 'ingreso'
-              ? 'bg-blue-600 text-white shadow-md'
-              : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+            tipo === 'ingreso' ? 'bg-indigo-500 text-white' : 'bg-slate-700 text-slate-400 hover:bg-slate-600'
           }`}
-        >
-          Agregar Ingreso
-        </button>
+        >Agregar Ingreso</button>
       </div>
-
       {tipo === 'gasto' && (
         <select
           value={categoria}
           onChange={e => setCategoria(e.target.value)}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-600"
+          className="bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-sm text-slate-200"
         >
           <option value="alimentacion">🍔 Alimentación</option>
           <option value="transporte">🚌 Transporte</option>
@@ -70,36 +58,25 @@ function FormularioTransaccion({ onAgregar }: Props) {
           <option value="otro">📦 Otro</option>
         </select>
       )}
-
-      <div className="relative">
-        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">✏️</span>
-        <input
-          type="text"
-          placeholder="Descripción"
-          value={descripcion}
-          onChange={e => setDescripcion(e.target.value)}
-          className="w-full border border-gray-200 rounded-lg pl-9 pr-3 py-2 text-sm"
-        />
-      </div>
-
-      <div className="relative">
-        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">$</span>
-        <input
-          type="number"
-          placeholder="Monto"
-          value={monto}
-          onChange={e => setMonto(e.target.value)}
-          onKeyDown={e => e.key === 'Enter' && handleSubmit()}
-          className="w-full border border-gray-200 rounded-lg pl-9 pr-3 py-2 text-sm"
-        />
-      </div>
-
+      <input
+        type="text"
+        placeholder="Descripción"
+        value={descripcion}
+        onChange={e => setDescripcion(e.target.value)}
+        className="bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder-slate-500"
+      />
+      <input
+        type="number"
+        placeholder="Monto"
+        value={monto}
+        onChange={e => setMonto(e.target.value)}
+        onKeyDown={e => e.key === 'Enter' && handleSubmit()}
+        className="bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder-slate-500"
+      />
       <button
         onClick={handleSubmit}
-        className="bg-blue-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-blue-700 transition-all"
-      >
-        Agregar
-      </button>
+        className="bg-indigo-500 text-white rounded-lg py-2 text-sm font-medium hover:bg-indigo-600 transition-all"
+      >Agregar</button>
     </div>
   )
 }

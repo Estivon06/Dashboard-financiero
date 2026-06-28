@@ -13,11 +13,11 @@ const datosDemo = [
 
 function TarjetaResumen({ titulo, valor, cambio, positivo }: Props) {
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-5 flex justify-between items-center">
+    <div className="bg-slate-800 border border-slate-700 rounded-xl p-5 flex justify-between items-center">
       <div>
-        <p className="text-sm text-gray-400 mb-1">{titulo}</p>
-        <p className="text-2xl font-bold text-gray-800">{valor}</p>
-        <p className={`text-xs mt-1 ${positivo ? 'text-green-500' : 'text-red-400'}`}>
+        <p className="text-sm text-slate-400 mb-1">{titulo}</p>
+        <p className="text-2xl font-bold text-white">{valor}</p>
+        <p className={`text-xs mt-1 ${positivo ? 'text-green-400' : 'text-red-400'}`}>
           {positivo ? '↑' : '↓'} {cambio}
         </p>
       </div>
@@ -27,7 +27,7 @@ function TarjetaResumen({ titulo, valor, cambio, positivo }: Props) {
             <Line
               type="monotone"
               dataKey="v"
-              stroke={positivo ? '#22c55e' : '#ef4444'}
+              stroke={positivo ? '#4ade80' : '#f87171'}
               strokeWidth={2}
               dot={false}
             />

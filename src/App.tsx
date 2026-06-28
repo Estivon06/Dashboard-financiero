@@ -36,10 +36,10 @@ function App() {
   const saldo = ingresos - gastos
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-skate-900 flex">
       <Sidebar paginaActiva={pagina} setPagina={setPagina} />
 
-      <div className="ml-16 flex-1 px-8 py-8 w-full">
+      <div className="ml-16 flex-1 px-8 py-8 overflow-x-hidden">
         <Header paginaActiva={pagina} />
         <NavTabs paginaActiva={pagina} setPagina={setPagina} />
 
